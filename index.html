@@ -227,7 +227,7 @@ img{max-width:100%}
   </a>
   <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
   <nav class="nav">
-    <a href="#home">الرئيسية</a><a href="#about">عن الحضانة</a><a href="#programs">البرامج التعليمية</a><a href="#schedule">المواعيد</a><a href="#gallery">معرض الصور</a><a href="#faq">الأسئلة الشائعة</a><a class="nav-cta" href="#register">التسجيل والاستفسار</a>
+    <a href="#home">الرئيسية</a><a href="#about">عن الحضانة</a><a href="#programs">البرامج التعليمية</a><a href="#schedule">المواعيد</a><a href="#gallery">معرض الصور</a><a href="#faq">الأسئلة الشائعة</a><a href="#admin" class="admin-entry" onclick="openEsraaAdmin(event)">⚙ إدارة الحضانة</a><a class="nav-cta" href="#register">التسجيل والاستفسار</a>
   </nav>
 </header>
 <main>
@@ -389,4 +389,80 @@ if ('IntersectionObserver' in window) {
   revealTargets.forEach(el => revealObserver.observe(el));
 } else { revealTargets.forEach(el => el.classList.add('is-visible')); }
 </script>
+
+<style>
+.admin-entry{background:#eaf2ed;color:#205e54!important;padding:10px 15px;border-radius:30px;font-weight:900!important;border:1px solid #d5e5db}
+#esraaAdmin{position:fixed;inset:0;z-index:9999;background:#f5f7f4;display:none;overflow:auto;color:#19364b;font-family:Cairo,sans-serif}
+#esraaAdmin *{box-sizing:border-box}#esraaAdmin.show{display:block}
+.ea-top{background:linear-gradient(110deg,#102b46,#1e625b);color:white;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:4;box-shadow:0 5px 20px #102b4620}
+.ea-brand{font:800 19px Alexandria,Cairo}.ea-top small{display:block;color:#d7e5dc;font:11px Cairo;margin-top:4px}
+.ea-actions{display:flex;gap:8px;align-items:center}.ea-btn{border:0;border-radius:10px;padding:10px 15px;font:700 12px Cairo;cursor:pointer;background:#e5c77f;color:#18364b}.ea-btn.secondary{background:#ffffff1c;color:white;border:1px solid #ffffff55}
+.ea-wrap{max-width:1200px;margin:25px auto;padding:0 18px}.ea-login{max-width:440px;margin:8vh auto;background:white;padding:30px;border-radius:20px;box-shadow:0 15px 50px #18394b12;text-align:center}
+.ea-login h2{font:800 24px Alexandria,Cairo}.ea-login p{font-size:12px;color:#7d8d91;line-height:2}
+.ea-field{display:flex;flex-direction:column;gap:6px;text-align:right;margin:12px 0}.ea-field label{font-size:12px;font-weight:800}.ea-field input,.ea-field select,.ea-field textarea{width:100%;padding:12px;border:1px solid #dfe6e1;border-radius:9px;background:#fff;font:13px Cairo;color:#18364b}
+.ea-alert{background:#fff4dc;border:1px solid #edd8a7;color:#795b22;padding:12px;border-radius:10px;font-size:11px;line-height:1.9;text-align:right;margin:12px 0}
+.ea-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.ea-stat,.ea-panel{background:white;border:1px solid #e6ebe6;border-radius:15px;padding:18px;box-shadow:0 8px 25px #173d5b08}
+.ea-stat small{color:#839195;font-size:11px}.ea-stat b{display:block;font:800 25px Alexandria;color:#205e54;margin-top:7px}
+.ea-layout{display:grid;grid-template-columns:220px 1fr;gap:16px}.ea-side{background:white;border:1px solid #e6ebe6;border-radius:15px;padding:12px;height:max-content;position:sticky;top:92px}
+.ea-tab{display:block;width:100%;text-align:right;border:0;background:transparent;padding:11px;border-radius:9px;font:700 12px Cairo;color:#526b75;cursor:pointer;margin:2px 0}.ea-tab.active,.ea-tab:hover{background:#eaf2ed;color:#205e54}
+.ea-content{min-width:0}.ea-panel h3{font:800 17px Alexandria;margin:0 0 12px}.ea-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ea-table-wrap{overflow:auto}#eaTable{width:100%;border-collapse:collapse;font-size:12px}#eaTable th,#eaTable td{padding:11px 9px;border-bottom:1px solid #edf0ec;text-align:right;white-space:nowrap}#eaTable th{color:#75878b;background:#f8faf8}
+.ea-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}.ea-hidden{display:none!important}.ea-muted{color:#829197;font-size:11px;line-height:2}
+@media(max-width:760px){.ea-grid{grid-template-columns:repeat(2,1fr)}.ea-layout{grid-template-columns:1fr}.ea-side{position:static;display:grid;grid-template-columns:repeat(3,1fr)}.ea-tab{text-align:center;padding:8px 3px;font-size:10px}.ea-top{padding:14px 4%}.ea-brand{font-size:15px}.ea-form-grid{grid-template-columns:1fr}}
+</style>
+<button id="esraaAdminLauncher" type="button" onclick="openEsraaAdmin(event)" aria-label="فتح إدارة الحضانة">⚙ <span>إدارة الحضانة</span></button>
+<style>
+#esraaAdminLauncher{position:fixed;z-index:9998;bottom:22px;left:22px;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#173c50,#1e665c);color:#fff;border:2px solid #d8bd79;border-radius:999px;padding:13px 19px;font:800 14px Cairo,sans-serif;box-shadow:0 8px 28px #102b4650;cursor:pointer}
+#esraaAdminLauncher:hover{transform:translateY(-2px);box-shadow:0 12px 30px #102b4660}
+@media(max-width:600px){#esraaAdminLauncher{bottom:14px;left:12px;padding:12px 16px;font-size:12px}}
+</style>
+<div id="esraaAdmin" dir="rtl" aria-label="نظام إدارة حضانة الإسراء">
+ <header class="ea-top"><div><div class="ea-brand">✦ حضانة الإسراء</div><small>نظام الإدارة والمتابعة السحابي</small></div><div class="ea-actions"><span id="eaUser" style="font-size:11px"></span><button class="ea-btn secondary" onclick="closeEsraaAdmin()">إغلاق ✕</button></div></header>
+ <main class="ea-wrap">
+  <section id="eaLogin" class="ea-login"><div style="font-size:36px;color:#b99754">۞</div><h2>بوابة إدارة الحضانة</h2><p>دخول آمن للمدير والمدرسات، مع صلاحيات مختلفة لكل حساب.</p>
+   <div class="ea-alert" id="eaSetupNote">يلزم ربط قاعدة البيانات السحابية أولًا. لن يتم حفظ بيانات الطلاب على هذا الموقع العام أو داخل المتصفح.</div>
+   <div class="ea-field"><label>البريد الإلكتروني</label><input id="eaEmail" type="email" autocomplete="username" placeholder="name@example.com"></div>
+   <div class="ea-field"><label>كلمة المرور</label><input id="eaPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
+   <button class="ea-btn" style="width:100%;padding:13px" onclick="eaLogin()">تسجيل الدخول</button><p id="eaLoginMsg" class="ea-muted"></p>
+  </section>
+  <section id="eaDashboard" class="ea-hidden">
+   <div class="ea-toolbar"><div><h2 style="font:800 22px Alexandria;margin:0">لوحة المتابعة</h2><div class="ea-muted">إدارة شؤون حضانة الإسراء من مكان واحد</div></div><span id="eaRole" class="ea-alert" style="margin:0">—</span></div>
+   <div class="ea-grid"><div class="ea-stat"><small>سجلات الطلاب</small><b id="eaStudentsCount">—</b></div><div class="ea-stat"><small>المدرسات</small><b id="eaTeachersCount">—</b></div><div class="ea-stat"><small>سجلات الرسوم</small><b id="eaFeesCount">—</b></div><div class="ea-stat"><small>الحصص والجداول</small><b id="eaLessonsCount">—</b></div></div>
+   <div class="ea-layout"><nav class="ea-side" id="eaTabs"></nav><section class="ea-content"><div class="ea-panel"><div class="ea-toolbar"><div><h3 id="eaSectionTitle">الطلاب</h3><span class="ea-muted" id="eaSectionHint">سجل البيانات ومتابعتها</span></div><button class="ea-btn" id="eaAddBtn" onclick="eaShowForm()">＋ إضافة سجل</button></div>
+    <div id="eaFormBox" class="ea-hidden"><form id="eaRecordForm" onsubmit="eaSaveRecord(event)"><div class="ea-form-grid" id="eaFields"></div><div style="display:flex;gap:8px;margin:12px 0"><button class="ea-btn" type="submit">حفظ البيانات سحابيًا</button><button class="ea-btn secondary" type="button" style="background:#edf1ed;color:#375" onclick="eaHideForm()">إلغاء</button></div></form></div>
+    <div class="ea-table-wrap"><table id="eaTable"><thead></thead><tbody><tr><td>سجّل الدخول لعرض البيانات.</td></tr></tbody></table></div><p id="eaDataMsg" class="ea-muted"></p>
+   </div></section></div>
+  </section>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* إعداد الربط السحابي: ضع بيانات مشروع Supabase بعد إنشائه في ملف الإعدادات */
+const ESRAA_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const ESRAA_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+let eaClient=null, eaCurrentUser=null, eaProfile=null, eaCategory="students", eaRecords=[];
+const eaModules={
+ students:{label:"الطلاب",fields:["اسم الطالب","تاريخ الميلاد","المجموعة","اسم ولي الأمر","رقم الهاتف","العنوان","ملاحظات"],keys:["name","birth_date","group_name","guardian","phone","address","notes"],roles:["admin","teacher"]},
+ teachers:{label:"المدرسات",fields:["اسم المدرسة","رقم الهاتف","التخصص","تاريخ التعيين","ملاحظات"],keys:["name","phone","specialty","start_date","notes"],roles:["admin"]},
+ fees:{label:"رسوم الطلاب",fields:["اسم الطالب","الشهر","المبلغ المستحق","المبلغ المدفوع","تاريخ السداد","ملاحظات"],keys:["student","month","due","paid","paid_at","notes"],roles:["admin"]},
+ lessons:{label:"جدول الحصص",fields:["اسم الحصة","المجموعة","المدرسة","اليوم","وقت البداية","وقت النهاية"],keys:["lesson","group_name","teacher","day","start_time","end_time"],roles:["admin","teacher"]},
+ attendance:{label:"الحضور والغياب",fields:["اسم الطالب","التاريخ","الحالة","ملاحظات"],keys:["student","date","status","notes"],roles:["admin","teacher"]},
+ parents:{label:"أولياء الأمور",fields:["اسم ولي الأمر","رقم الهاتف","اسم الطالب","صلة القرابة","ملاحظات"],keys:["name","phone","student","relation","notes"],roles:["admin"]},
+ expenses:{label:"المصروفات والرواتب",fields:["البيان","التصنيف","المبلغ","التاريخ","ملاحظات"],keys:["description","kind","amount","date","notes"],roles:["admin"]},
+ reports:{label:"التقارير",fields:[],keys:[],roles:["admin"]}
+};
+function openEsraaAdmin(e){if(e)e.preventDefault();document.getElementById("esraaAdmin").classList.add("show");document.body.style.overflow="hidden";eaInit();}
+function closeEsraaAdmin(){document.getElementById("esraaAdmin").classList.remove("show");document.body.style.overflow="";}
+function eaInit(){if(ESRAA_SUPABASE_URL.startsWith("http")&&ESRAA_SUPABASE_ANON_KEY.length>20&&window.supabase){eaClient=window.supabase.createClient(ESRAA_SUPABASE_URL,ESRAA_SUPABASE_ANON_KEY);document.getElementById("eaSetupNote").textContent="أدخل بريدك وكلمة المرور الممنوحين من إدارة الحضانة.";}else{document.getElementById("eaLoginMsg").textContent="النظام جاهز للربط، لكن بيانات مشروع قاعدة البيانات لم تُضف بعد.";}}
+async function eaLogin(){const msg=document.getElementById("eaLoginMsg");if(!eaClient){msg.textContent="لم يتم إعداد الاتصال السحابي بعد. راجع ملف تعليمات الربط المرفق.";return;}msg.textContent="جارٍ التحقق...";const {data,error}=await eaClient.auth.signInWithPassword({email:document.getElementById("eaEmail").value.trim(),password:document.getElementById("eaPassword").value});if(error){msg.textContent="تعذر الدخول: "+error.message;return;}eaCurrentUser=data.user;const p=await eaClient.from("profiles").select("full_name,role,active").eq("id",eaCurrentUser.id).single();if(p.error||!p.data||!p.data.active){await eaClient.auth.signOut();msg.textContent="الحساب غير مفعّل أو لم تُحدد له صلاحية. راجع المدير.";return;}eaProfile=p.data;document.getElementById("eaLogin").classList.add("ea-hidden");document.getElementById("eaDashboard").classList.remove("ea-hidden");document.getElementById("eaUser").textContent=eaProfile.full_name||eaCurrentUser.email;document.getElementById("eaRole").textContent=eaProfile.role==="admin"?"مدير النظام":"حساب مدرسة";eaRenderTabs();await eaLoad();}
+function eaRenderTabs(){const nav=document.getElementById("eaTabs");nav.innerHTML="";Object.entries(eaModules).filter(([k,v])=>v.roles.includes(eaProfile.role)).forEach(([k,v])=>{const b=document.createElement("button");b.className="ea-tab"+(k===eaCategory?" active":"");b.textContent=v.label;b.onclick=()=>{eaCategory=k;document.querySelectorAll(".ea-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");eaLoad();};nav.appendChild(b);});}
+async function eaLoad(){const m=eaModules[eaCategory];document.getElementById("eaSectionTitle").textContent=m.label;document.getElementById("eaSectionHint").textContent=eaCategory==="reports"?"ملخصات إدارية":"السجلات المحفوظة على قاعدة البيانات السحابية";document.getElementById("eaAddBtn").classList.toggle("ea-hidden",eaCategory==="reports"||(eaProfile.role==="teacher"&&eaCategory!=="attendance"));if(eaCategory==="reports"){document.querySelector("#eaTable thead").innerHTML="<tr><th>التقرير</th><th>العدد</th></tr>";let rows=[];for(const [k,v] of Object.entries(eaModules)){if(v.roles.includes("admin")&&k!=="reports"){const r=await eaClient.from("nursery_records").select("id",{count:"exact",head:true}).eq("category",k);rows.push("<tr><td>"+v.label+"</td><td>"+(r.count??"—")+"</td></tr>");}}document.querySelector("#eaTable tbody").innerHTML=rows.join("");return;}
+const {data,error}=await eaClient.from("nursery_records").select("id,category,data,created_at").eq("category",eaCategory).order("created_at",{ascending:false}).limit(500);if(error){document.getElementById("eaDataMsg").textContent="تعذر تحميل البيانات: "+error.message;return;}eaRecords=data||[];const heads=m.fields.map(x=>"<th>"+x+"</th>").join("")+(eaProfile.role==="admin"?"<th>إجراء</th>":"");document.querySelector("#eaTable thead").innerHTML="<tr>"+heads+"</tr>";document.querySelector("#eaTable tbody").innerHTML=eaRecords.map(r=>"<tr>"+m.keys.map(k=>"<td>"+eaEscape(r.data?.[k]??"—")+"</td>").join("")+(eaProfile.role==="admin"?"<td><button class='ea-btn' style='padding:5px 9px' onclick='eaDelete(\""+r.id+"\")'>حذف</button></td>":"")+"</tr>").join("")||"<tr><td colspan='"+(m.keys.length+1)+"'>لا توجد سجلات حتى الآن.</td></tr>";document.getElementById("eaDataMsg").textContent="عدد السجلات المعروضة: "+eaRecords.length+" — يتم تحديثها من قاعدة البيانات السحابية.";}
+function eaEscape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function eaShowForm(){const m=eaModules[eaCategory];const box=document.getElementById("eaFields");box.innerHTML=m.fields.map((f,i)=>"<div class='ea-field'><label>"+f+"</label><input name='"+m.keys[i]+"' required='"+(!["notes","address","birth_date","paid_at","start_date","date","start_time","end_time"].includes(m.keys[i]))+"' placeholder='"+f+"'></div>").join("");document.getElementById("eaFormBox").classList.remove("ea-hidden");}
+function eaHideForm(){document.getElementById("eaFormBox").classList.add("ea-hidden");}
+async function eaSaveRecord(e){e.preventDefault();const m=eaModules[eaCategory],fd=new FormData(e.target),obj={};m.keys.forEach(k=>obj[k]=String(fd.get(k)||"").trim());const {error}=await eaClient.from("nursery_records").insert({category:eaCategory,data:obj,created_by:eaCurrentUser.id});if(error){alert("لم يتم الحفظ: "+error.message);return;}eaHideForm();e.target.reset();await eaLoad();}
+async function eaDelete(id){if(eaProfile.role!=="admin"||!confirm("هل تريد حذف هذا السجل؟"))return;const {error}=await eaClient.from("nursery_records").delete().eq("id",id);if(error)alert(error.message);else eaLoad();}
+</script>
+
 </body></html>
