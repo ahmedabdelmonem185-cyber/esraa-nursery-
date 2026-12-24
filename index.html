@@ -438,8 +438,8 @@ if ('IntersectionObserver' in window) {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* إعداد الربط السحابي: ضع بيانات مشروع Supabase بعد إنشائه في ملف الإعدادات */
-const ESRAA_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const ESRAA_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const ESRAA_SUPABASE_URL = "https://qetplkvelmibxxivrslt.supabase.co";
+const ESRAA_SUPABASE_ANON_KEY = "sb_publishable_50_eNndHUFRBsJRYGzzCSA__kDwOWr4";
 let eaClient=null, eaCurrentUser=null, eaProfile=null, eaCategory="students", eaRecords=[];
 const eaModules={
  students:{label:"الطلاب",fields:["اسم الطالب","تاريخ الميلاد","المجموعة","اسم ولي الأمر","رقم الهاتف","العنوان","ملاحظات"],keys:["name","birth_date","group_name","guardian","phone","address","notes"],roles:["admin","teacher"]},
