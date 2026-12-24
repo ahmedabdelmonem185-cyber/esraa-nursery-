@@ -215,6 +215,38 @@ img{max-width:100%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Preschool","name":"حضانة الإسراء","url":"https://ahmedabdelmonem185-cyber.github.io/esraa-nursery-/","telephone":["+201148920128","+20112770459"],"address":{"@type":"PostalAddress","addressLocality":"قرية أبطوجة، مركز بني مزار","addressRegion":"المنيا","addressCountry":"EG"},"sameAs":["https://www.facebook.com/profile.php?id=61590801251284"]}
 </script>
+
+<style id="esraa-horizontal-program-cards">
+/* بطاقات المواد التعليمية: تصميم أفقي بأغلفة كتب مصغّرة */
+.program-grid{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;max-width:1120px;margin-inline:auto}
+.program-card{direction:rtl;display:grid!important;grid-template-columns:116px minmax(0,1fr);grid-template-areas:"cover number" "cover title" "cover description";align-items:center;column-gap:22px;min-height:158px!important;padding:18px 22px!important;border:1px solid #e7e1d1!important;border-right:4px solid #c7a967!important;border-radius:18px!important;background:linear-gradient(100deg,#fff 0%,#fff 72%,#faf9f4 100%);box-shadow:0 8px 24px #17384b0b!important;}
+.program-card:hover{transform:translateY(-3px)!important;box-shadow:0 14px 30px #17384b14!important}
+.program-no{grid-area:number;align-self:end;font-size:10px!important;letter-spacing:.3px;color:#ad9562!important;font-weight:800}
+.program-card h3{grid-area:title;margin:3px 0 2px!important;font-size:clamp(15px,2vw,19px)!important}
+.program-card p{grid-area:description;margin:0!important;font-size:12px!important;line-height:1.9!important;max-width:850px}
+.program-symbol{grid-area:cover;position:relative;width:104px!important;height:124px!important;margin:0!important;border-radius:7px 13px 13px 7px!important;display:flex!important;align-items:center;justify-content:center;font-size:28px!important;font-weight:900;box-shadow:inset 5px 0 0 #00000018,inset 0 0 0 2px #ffffff70,0 5px 12px #142f3b20!important;color:#fff!important;overflow:hidden;border:1px solid #ffffff80}
+.program-symbol:before{content:"حضانة الإسراء";position:absolute;top:10px;right:0;left:0;text-align:center;font-family:"Alexandria","Cairo",sans-serif;font-size:8px;font-weight:700;letter-spacing:.2px;color:#ffffffdf}
+.program-symbol:after{content:"✦";position:absolute;bottom:8px;right:0;left:0;text-align:center;font-size:12px;color:#fff9}
+.program-card:nth-child(1) .program-symbol{background:linear-gradient(145deg,#153c52,#28766d)!important}
+.program-card:nth-child(2) .program-symbol{background:linear-gradient(145deg,#8c5b37,#c18b53)!important}
+.program-card:nth-child(3) .program-symbol{background:linear-gradient(145deg,#315b91,#638ac0)!important}
+.program-card:nth-child(4) .program-symbol{background:linear-gradient(145deg,#8a4772,#c27aa0)!important}
+.program-card:nth-child(5) .program-symbol{background:linear-gradient(145deg,#3f7466,#72a58b)!important}
+.program-card:nth-child(6) .program-symbol{background:linear-gradient(145deg,#a46c36,#d3a75c)!important}
+.program-card .card-arrow{left:18px;bottom:12px;font-size:16px}
+@media(max-width:680px){
+ .program-grid{grid-template-columns:1fr!important;gap:12px!important}
+ .program-card{grid-template-columns:82px minmax(0,1fr);column-gap:13px;min-height:130px!important;padding:13px 12px!important}
+ .program-symbol{width:76px!important;height:98px!important;font-size:23px!important;border-radius:6px 10px 10px 6px!important}
+ .program-symbol:before{top:8px;font-size:7px}
+ .program-symbol:after{bottom:5px;font-size:10px}
+ .program-no{font-size:8px!important}
+ .program-card h3{font-size:14px!important;line-height:1.6}
+ .program-card p{font-size:10px!important;line-height:1.8!important;padding-left:7px}
+ .program-card .card-arrow{left:9px;bottom:6px;font-size:13px}
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
