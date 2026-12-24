@@ -463,17 +463,26 @@ async function eaUpdateStats(){
   ["fees","eaFeesCount"],
   ["lessons","eaLessonsCount"]
  ];
- const results=await Promise.all(cards.map(async ([category,id])=>{
+ if(!eaClient){
+  cards.forEach(([,id])=>{const el=document.getElementById(id);if(el){el.textContent="!";el.title="الاتصال بقاعدة البيانات غير مهيأ.";}});
+  return;
+ }
+ await Promise.all(cards.map(async ([category,id])=>{
   const el=document.getElementById(id);
   if(!el)return;
   el.textContent="…";
   el.removeAttribute("title");
-  const {count,error}=await eaClient.from("nursery_records").select("id",{count:"exact",head:true}).eq("category",category);
-  if(error){el.textContent="!";el.title="تعذر جلب العدد: "+error.message;}
-  else{el.textContent=String(count??0);}
+  try{
+   const {count,error}=await eaClient.from("nursery_records").select("id",{count:"exact",head:true}).eq("category",category);
+   if(error){el.textContent="!";el.title="تعذر جلب العدد ("+category+"): "+error.message;}
+   else{el.textContent=String(count??0);}
+  }catch(err){
+   el.textContent="!";
+   el.title="فشل الاتصال أثناء جلب العدد ("+category+"): "+(err?.message||String(err));
+  }
  }));
 }
-async function eaLoad(){await eaUpdateStats();const m=eaModules[eaCategory];document.getElementById("eaSectionTitle").textContent=m.label;document.getElementById("eaSectionHint").textContent=eaCategory==="reports"?"ملخصات إدارية":"السجلات المحفوظة على قاعدة البيانات السحابية";document.getElementById("eaAddBtn").classList.toggle("ea-hidden",eaCategory==="reports"||(eaProfile.role==="teacher"&&eaCategory!=="attendance"));if(eaCategory==="reports"){document.querySelector("#eaTable thead").innerHTML="<tr><th>التقرير</th><th>العدد</th></tr>";let rows=[];for(const [k,v] of Object.entries(eaModules)){if(v.roles.includes("admin")&&k!=="reports"){const r=await eaClient.from("nursery_records").select("id",{count:"exact",head:true}).eq("category",k);rows.push("<tr><td>"+v.label+"</td><td>"+(r.count??"—")+"</td></tr>");}}document.querySelector("#eaTable tbody").innerHTML=rows.join("");return;}
+async function eaLoad(){try{await eaUpdateStats();}catch(err){document.getElementById("eaDataMsg").textContent="تعذر تحديث الإحصائيات: "+(err?.message||String(err));}const m=eaModules[eaCategory];document.getElementById("eaSectionTitle").textContent=m.label;document.getElementById("eaSectionHint").textContent=eaCategory==="reports"?"ملخصات إدارية":"السجلات المحفوظة على قاعدة البيانات السحابية";document.getElementById("eaAddBtn").classList.toggle("ea-hidden",eaCategory==="reports"||(eaProfile.role==="teacher"&&eaCategory!=="attendance"));if(eaCategory==="reports"){document.querySelector("#eaTable thead").innerHTML="<tr><th>التقرير</th><th>العدد</th></tr>";let rows=[];for(const [k,v] of Object.entries(eaModules)){if(v.roles.includes("admin")&&k!=="reports"){const r=await eaClient.from("nursery_records").select("id",{count:"exact",head:true}).eq("category",k);rows.push("<tr><td>"+v.label+"</td><td>"+(r.count??"—")+"</td></tr>");}}document.querySelector("#eaTable tbody").innerHTML=rows.join("");return;}
 const {data,error}=await eaClient.from("nursery_records").select("id,category,data,created_at").eq("category",eaCategory).order("created_at",{ascending:false}).limit(500);if(error){document.getElementById("eaDataMsg").textContent="تعذر تحميل البيانات: "+error.message;return;}eaRecords=data||[];const heads=m.fields.map(x=>"<th>"+x+"</th>").join("")+(eaProfile.role==="admin"?"<th>إجراء</th>":"");document.querySelector("#eaTable thead").innerHTML="<tr>"+heads+"</tr>";document.querySelector("#eaTable tbody").innerHTML=eaRecords.map(r=>"<tr>"+m.keys.map(k=>"<td>"+eaEscape(r.data?.[k]??"—")+"</td>").join("")+(eaProfile.role==="admin"?"<td><button class='ea-btn' style='padding:5px 9px' onclick='eaDelete(\""+r.id+"\")'>حذف</button></td>":"")+"</tr>").join("")||"<tr><td colspan='"+(m.keys.length+1)+"'>لا توجد سجلات حتى الآن.</td></tr>";document.getElementById("eaDataMsg").textContent="عدد السجلات المعروضة: "+eaRecords.length+" — يتم تحديثها من قاعدة البيانات السحابية.";}
 function eaEscape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function eaShowForm(){const m=eaModules[eaCategory];const box=document.getElementById("eaFields");box.innerHTML=m.fields.map((f,i)=>"<div class='ea-field'><label>"+f+"</label><input name='"+m.keys[i]+"' required='"+(!["notes","address","birth_date","paid_at","start_date","date","start_time","end_time"].includes(m.keys[i]))+"' placeholder='"+f+"'></div>").join("");document.getElementById("eaFormBox").classList.remove("ea-hidden");}
